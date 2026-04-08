@@ -338,11 +338,67 @@ SELECT
 */
 
 
+------------------------------------------------------------------------------------------------
+/*
+ * 연산자 우선순위
+ * 1. ()
+ * 2. 산술연산자
+ * 3. 연결연산자
+ * 4. 비교연산자
+ * 5. IS NULL, LIKE, IN
+ * 6. BETWEEN AND
+ * 7. NOT
+ * 8. AND
+ * 9. OR
+ */
+--------------------------------------------------------------------------------------------------
+/*
+ * < ORDER BY 절 >
+ * 정렬 용도로 사용하는 구문
+ * 
+ * ORDER BY [컬럼명/별칭/컬럼순번][ASC/DESC][NULLS FIRST/NULLS LAST]
+ * 
+ * ☆ ORDER BY를 사용하지 않으면 정렬이 안된 상태
+ */
+-- SELECT * FROM "ZONE";
+-- 체중을 오름차순으로 정렬
+SELECT 
+       ANIMAL_NAME,
+       WEIGHT_KG
+  FROM      
+       ANIMAL
+ ORDER 
+    BY 
+     --WEIGHT_KG;
+       WEIGHT_KG DESC;
 
+SELECT 
+       ANIMAL_NAME,
+       ARRIVAL_DATE
+  FROM 
+       ANIMAL
+ ORDER     
+    BY
+       ARRIVAL_DATE DESC NULLS LAST;
 
+SELECT --2
+       ANIMAL_NAME,
+       WEIGHT_KG "체중"
+  FROM --1
+       ANIMAL
+ ORDER --3
+    BY 
+       "체중";
 
-
-
+SELECT --3
+       ANIMAL_NAME,
+       WEIGHT_KG "체중"
+  FROM --1
+       ANIMAL
+ WHERE --2
+       "체중" > 100; -- WHERE절이 SELECT보다 먼저 수행되기 때문에 불가!
+       
+-- SELECT문의 가장 마지막에 작성 + 실행 순서도 가장 마지막
 
 
 
